@@ -33,7 +33,7 @@ namespace NianLiXiuXing.code.Traits
                     case 0:
                         trait.base_stats["damage"] = 5000f;
                         trait.base_stats["health"] = 50000f;
-                        trait.base_stats["attack_speed"] = 500f;
+                        trait.base_stats["attack_speed"] = 40f;
                         trait.base_stats["NianLiAttack"] = 500f;
                         trait.base_stats["NianLiDefense"] = 200f;
                         break;
@@ -41,7 +41,7 @@ namespace NianLiXiuXing.code.Traits
                         trait.base_stats["damage"] = 15000f;
                         trait.base_stats["health"] = 150000f;
                         trait.base_stats["armor"] = 1000f;
-                        trait.base_stats["attack_speed"] = 1000f;
+                        trait.base_stats["attack_speed"] = 40f;
                         trait.base_stats["NianLiAttack"] = 1500f;
                         trait.base_stats["NianLiDefense"] = 600f;
                         break;
@@ -49,7 +49,7 @@ namespace NianLiXiuXing.code.Traits
                         trait.base_stats["damage"] = 50000f;
                         trait.base_stats["health"] = 500000f;
                         trait.base_stats["armor"] = 3000f;
-                        trait.base_stats["attack_speed"] = 2000f;
+                        trait.base_stats["attack_speed"] = 40f;
                         trait.base_stats["NianLiAttack"] = 5000f;
                         trait.base_stats["NianLiDefense"] = 2000f;
                         break;
@@ -57,7 +57,7 @@ namespace NianLiXiuXing.code.Traits
                         trait.base_stats["damage"] = 200000f;
                         trait.base_stats["health"] = 2000000f;
                         trait.base_stats["armor"] = 10000f;
-                        trait.base_stats["attack_speed"] = 4000f;
+                        trait.base_stats["attack_speed"] = 40f;
                         trait.base_stats["critical_chance"] = 0.10f;
                         trait.base_stats["CriticalDamage"] = 0.5f;
                         trait.base_stats["NianLiAttack"] = 20000f;
@@ -67,8 +67,8 @@ namespace NianLiXiuXing.code.Traits
                         trait.base_stats["damage"] = 1000000f;
                         trait.base_stats["health"] = 10000000f;
                         trait.base_stats["armor"] = 50000f;
-                        trait.base_stats["attack_speed"] = 8000f;
-                        trait.base_stats["speed"] = 1000f;
+                        trait.base_stats["attack_speed"] = 40f;
+                        trait.base_stats["speed"] = 20f;
                         trait.base_stats["critical_chance"] = 0.20f;
                         trait.base_stats["CriticalDamage"] = 1.0f;
                         trait.base_stats["NianLiAttack"] = 100000f;
@@ -78,8 +78,8 @@ namespace NianLiXiuXing.code.Traits
                         trait.base_stats["damage"] = 5000000f;
                         trait.base_stats["health"] = 50000000f;
                         trait.base_stats["armor"] = 250000f;
-                        trait.base_stats["attack_speed"] = 15000f;
-                        trait.base_stats["speed"] = 3000f;
+                        trait.base_stats["attack_speed"] = 40f;
+                        trait.base_stats["speed"] = 20f;
                         trait.base_stats["mana"] = 100000f;
                         trait.base_stats["critical_chance"] = 0.35f;
                         trait.base_stats["CriticalDamage"] = 2.0f;
@@ -119,12 +119,12 @@ namespace NianLiXiuXing.code.Traits
                 float healthBase = 10000f * Mathf.Pow(10f, i - 1); // 10,000 → 100,000 → 1,000,000 → 10,000,000 → 100,000,000
                 float damageBase = 1000f * Mathf.Pow(100f, i - 1);
                 float armorBase = 200f * Mathf.Pow(100f, i - 1);
-                float speedBase = 100f * Mathf.Pow(2f, i - 1);
-                float atkSpeedBase = 500f * Mathf.Pow(2f, i - 1);
+                float speedBase = 12f + i;
+                float atkSpeedBase = 20f + i * 2f;
                 float manaBase = 5000f * Mathf.Pow(10f, i - 1);
-                float rangeBase = 50f * Mathf.Pow(2f, i - 1);
-                float aoeBase = 50f * Mathf.Pow(2f, i - 1);
-                float targetsBase = 10f * Mathf.Pow(2f, i - 1);
+                float rangeBase = 6f + i * 2f;
+                float aoeBase = 1.5f + i;
+                float targetsBase = 2f + i;
                 float critChanceBase = 0.02f + i * 0.03f;
 
                 trait.base_stats["health"] = healthBase;
@@ -159,11 +159,11 @@ namespace NianLiXiuXing.code.Traits
             weiGe99.base_stats["health"] = 1000000000f;    // 10亿（安全）
             weiGe99.base_stats["damage"] = 100000000f;
             weiGe99.base_stats["armor"] = 10000000f;
-            weiGe99.base_stats["range"] = 5000f;
-            weiGe99.base_stats["area_of_effect"] = 5000f;
-            weiGe99.base_stats["targets"] = 5000f;
-            weiGe99.base_stats["speed"] = 5000f;
-            weiGe99.base_stats["attack_speed"] = 5000f;
+            weiGe99.base_stats["range"] = 20f;
+            weiGe99.base_stats["area_of_effect"] = 8f;
+            weiGe99.base_stats["targets"] = 8f;
+            weiGe99.base_stats["speed"] = 20f;
+            weiGe99.base_stats["attack_speed"] = 40f;
             weiGe99.base_stats["mana"] = 50000000f;
             weiGe99.base_stats["critical_chance"] = 0.8f;
             weiGe99.base_stats["lifespan"] = float.MaxValue;
@@ -188,8 +188,8 @@ namespace NianLiXiuXing.code.Traits
             minorTranscendence.base_stats["health"] = 100000000f;    // 1亿（安全）
             minorTranscendence.base_stats["damage"] = 10000000f;
             minorTranscendence.base_stats["armor"] = 1000000f;
-            minorTranscendence.base_stats["speed"] = 1000f;
-            minorTranscendence.base_stats["attack_speed"] = 2000f;
+            minorTranscendence.base_stats["speed"] = 20f;
+            minorTranscendence.base_stats["attack_speed"] = 40f;
             minorTranscendence.base_stats["mana"] = 10000000f;
             minorTranscendence.base_stats["critical_chance"] = 0.3f;
             minorTranscendence.base_stats["lifespan"] = float.MaxValue;
@@ -241,8 +241,8 @@ namespace NianLiXiuXing.code.Traits
             lawTimeSpace.can_be_given = true;
             lawTimeSpace.needs_to_be_explored = false;
             lawTimeSpace.base_stats = new BaseStats();
-            lawTimeSpace.base_stats["speed"] = 1000f;
-            lawTimeSpace.base_stats["attack_speed"] = 2000f;
+            lawTimeSpace.base_stats["speed"] = 20f;
+            lawTimeSpace.base_stats["attack_speed"] = 40f;
             AssetManager.traits.add(lawTimeSpace);
 
             var lawCauseEffect = new ActorTrait();
@@ -284,7 +284,7 @@ namespace NianLiXiuXing.code.Traits
             smallWorld2.base_stats["damage"] = 20000f;
             smallWorld2.base_stats["armor"] = 8000f;
             smallWorld2.base_stats["lifespan"] = 1000f;
-            smallWorld2.base_stats["attack_speed"] = 2000f;
+            smallWorld2.base_stats["attack_speed"] = 40f;
             AssetManager.traits.add(smallWorld2);
 
             var smallWorld3 = new ActorTrait();
@@ -298,8 +298,8 @@ namespace NianLiXiuXing.code.Traits
             smallWorld3.base_stats["damage"] = 100000f;
             smallWorld3.base_stats["armor"] = 40000f;
             smallWorld3.base_stats["lifespan"] = 2000f;
-            smallWorld3.base_stats["attack_speed"] = 4000f;
-            smallWorld3.base_stats["speed"] = 2000f;
+            smallWorld3.base_stats["attack_speed"] = 40f;
+            smallWorld3.base_stats["speed"] = 20f;
             AssetManager.traits.add(smallWorld3);
 
             var smallWorld4 = new ActorTrait();
@@ -313,8 +313,8 @@ namespace NianLiXiuXing.code.Traits
             smallWorld4.base_stats["damage"] = 500000f;
             smallWorld4.base_stats["armor"] = 200000f;
             smallWorld4.base_stats["lifespan"] = 4000f;
-            smallWorld4.base_stats["attack_speed"] = 8000f;
-            smallWorld4.base_stats["speed"] = 4000f;
+            smallWorld4.base_stats["attack_speed"] = 40f;
+            smallWorld4.base_stats["speed"] = 20f;
             smallWorld4.base_stats["critical_chance"] = 0.1f;
             smallWorld4.base_stats["CriticalDamage"] = 0.5f;
             AssetManager.traits.add(smallWorld4);

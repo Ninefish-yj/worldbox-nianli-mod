@@ -77,25 +77,25 @@
     {
       "Id": "MaxGreatRealm",
       "Type": "TEXT",
-      "TextVal": "50",
+      "TextVal": "300",
       "Callback": "NianLiXiuXing.code.Core.ConfigCache:OnMaxGreatRealmChanged"
     },
     {
       "Id": "MaxRingRealm",
       "Type": "TEXT",
-      "TextVal": "20",
+      "TextVal": "120",
       "Callback": "NianLiXiuXing.code.Core.ConfigCache:OnMaxRingRealmChanged"
     },
     {
       "Id": "MaxUpholdRealm",
       "Type": "TEXT",
-      "TextVal": "10",
+      "TextVal": "50",
       "Callback": "NianLiXiuXing.code.Core.ConfigCache:OnMaxUpholdRealmChanged"
     },
     {
       "Id": "MaxTranscendent",
       "Type": "TEXT",
-      "TextVal": "3",
+      "TextVal": "15",
       "Callback": "NianLiXiuXing.code.Core.ConfigCache:OnMaxTranscendentChanged"
     }
   ],
