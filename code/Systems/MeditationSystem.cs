@@ -57,6 +57,10 @@ namespace NianLiXiuXing.code.Systems
         {
             if (actor.is_moving) return false;
 
+            float maxNl = actor.GetCurrentMaxNianLi();
+            if (maxNl <= 0) maxNl = actor.GetRealmMaxNianLi();
+            if (maxNl > 0 && actor.GetNianLi() >= maxNl * 0.6f) return false;
+
             actor.data.get(DataKeys.LAST_ATTACK_TIME, out float lastAttack, 0f);
             if (Time.time - lastAttack < 3f) return false;
 

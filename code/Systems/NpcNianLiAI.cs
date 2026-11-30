@@ -214,6 +214,9 @@ namespace NianLiXiuXing.code.Systems
 
             if (current > 0 && !actor.HasAllRequiredHearts(current)) return;
 
+            GrowthSystem.TryBreakthrough(actor);   // 真实突破（含概率 / 心关 / 人数上限 / 阳劫）
+            return;
+
             if (next == 5 && current == 4)
             {
                 if (actor.IsMinorAscensionComplete())

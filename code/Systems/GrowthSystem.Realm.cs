@@ -9,6 +9,8 @@ namespace NianLiXiuXing.code.Systems
 {
     public static partial class GrowthSystem
     {
+        private static float _lastCapTipTime = -99f;
+
         private static void ForceKillActor(Actor actor)
         {
             if (actor == null || actor.isRekt() || !actor.isAlive()) return;
@@ -29,7 +31,7 @@ namespace NianLiXiuXing.code.Systems
 
         private static float GetBreakthroughToRealm4Chance(Actor actor)
         {
-            return actor.GetLawCount() * 0.10f;
+            return 0.15f + actor.GetLawCount() * 0.10f;
         }
 
         private static float GetBreakthroughChance(int currentRealm)
@@ -197,12 +199,12 @@ namespace NianLiXiuXing.code.Systems
     if (currentCount >= maxAllowed)
     {
         if (actor.isFavorite()) return true;  // 收藏角色例外
-        WorldTip.showNow($"⚠️ {realmName} 角色已达上限（{maxAllowed}），无法继续突破", true, "top");
+        if (Time.time - _lastCapTipTime > 10f) { _lastCapTipTime = Time.time; WorldTip.showNow($"⚠️ {realmName} 角色已达上限（{maxAllowed}），无法继续突破", true, "top"); }
         return false;
     }
     return true;
 }
-        private static void TryBreakthrough(Actor actor)
+        public static void TryBreakthrough(Actor actor)
         {
             if (actor == null || !actor.isSapient() || !actor.isAlive()) return;
             if (actor.hasTrait(TraitIds.Trait_NoWayForward)) return;
