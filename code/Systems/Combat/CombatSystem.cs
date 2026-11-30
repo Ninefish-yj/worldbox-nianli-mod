@@ -20,7 +20,7 @@ namespace NianLiXiuXing.code.Systems
                 Vector2 center = new Vector2(defender.current_tile.x, defender.current_tile.y);
                 float radius = 2f;
 
-                var units = World.world.units.getSimpleList();
+                var units = Finder.getUnitsFromChunk(defender.current_tile, 1, 3f, false);
                 if (units != null)
                 {
                     foreach (Actor target in units)

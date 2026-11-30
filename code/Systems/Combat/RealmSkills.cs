@@ -84,7 +84,7 @@ namespace NianLiXiuXing.code.Core
         private static bool SkillNianLiPerception(Actor actor)
         {
             float aoeBonus = 5f;
-            actor.stats["area_of_effect"] += aoeBonus;
+            if (actor.stats["area_of_effect"] < 8f) actor.stats["area_of_effect"] += 0.5f;
 
             if (actor.current_tile != null)
             {
@@ -102,7 +102,7 @@ namespace NianLiXiuXing.code.Core
             Vector2 center = new Vector2(actor.current_tile.x, actor.current_tile.y);
             float radius = 5f;
 
-            foreach (Actor target in World.world.units)
+            foreach (Actor target in Finder.getUnitsFromChunk(actor.current_tile, 2, radius, false))
             {
                 if (target == actor) continue;
                 if (target?.data == null || !target.isAlive()) continue;
@@ -113,7 +113,7 @@ namespace NianLiXiuXing.code.Core
 
                 if (target.kingdom == actor.kingdom)
                 {
-                    target.stats["NianLiAttack"] += 10f;
+                    if (target.stats["NianLiAttack"] < 50000f) target.stats["NianLiAttack"] += 10f;
                 }
             }
 
@@ -133,7 +133,7 @@ namespace NianLiXiuXing.code.Core
             Vector2 center = new Vector2(defender.current_tile.x, defender.current_tile.y);
             float radius = 3f;
 
-            foreach (Actor target in World.world.units)
+            foreach (Actor target in Finder.getUnitsFromChunk(defender.current_tile, 2, radius, false))
             {
                 if (target == actor) continue;
                 if (target?.data == null || !target.isAlive()) continue;
