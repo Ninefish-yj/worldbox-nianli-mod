@@ -95,7 +95,10 @@ namespace NianLiXiuXing.code.Systems
                     }
                 }
             }
-            catch { }
+            catch (System.Exception ex)
+            {
+                Debug.LogWarning($"[念力修行] 近敌检测失败: {ex.Message}\n{ex.StackTrace}");
+            }
 
             _cachedHasEnemy = false;
             return false;
@@ -138,7 +141,10 @@ namespace NianLiXiuXing.code.Systems
                     Object.Destroy(effect.gameObject, 2f);
                 }
             }
-            catch { }
+            catch (System.Exception ex)
+            {
+                Debug.LogWarning($"[念力修行] 冥想特效生成失败: {ex.Message}\n{ex.StackTrace}");
+            }
         }
 
         public static void CleanupInactiveActors()

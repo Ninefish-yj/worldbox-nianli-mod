@@ -141,8 +141,7 @@ namespace NianLiXiuXing.code.Systems
             }
             catch (System.Exception e)
             {
-                if (ConfigCache.EnableDebugLog)
-                    Debug.LogWarning($"[念力修行] 法则特效生成失败: {e.Message}");
+                Debug.LogWarning($"[念力修行] 法则特效生成失败: {e.Message}\n{e.StackTrace}");
             }
         }
 

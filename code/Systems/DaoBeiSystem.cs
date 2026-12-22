@@ -61,7 +61,7 @@ namespace NianLiXiuXing.code.Core
             }
             catch (System.Exception e)
             {
-                Debug.LogError($"[道碑] 加载记录失败: {e.Message}");
+                Debug.LogError($"[道碑] 加载记录失败: {e.Message}\n{e.StackTrace}");
                 _records = new List<DaoBeiRecord>();
             }
         }

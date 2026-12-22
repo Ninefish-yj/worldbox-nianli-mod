@@ -118,7 +118,11 @@ namespace NianLiXiuXing.code.Systems
                 string effect = parts.Length > 6 ? parts[6] : "";
                 return new Artifact(parts[0], rarity, atk, def, hp, spd, effect);
             }
-            catch { return null; }
+            catch (System.Exception ex)
+            {
+                Debug.LogError($"[念力修行] 法器数据解析失败（actor {actor.getID()}），已返回 null: {ex.Message}\n{ex.StackTrace}");
+                return null;
+            }
         }
 
         public static void SetArtifact(Actor actor, Artifact artifact)

@@ -110,8 +110,7 @@ namespace NianLiXiuXing.code.Patches
             }
             catch (Exception e)
             {
-                if (ConfigCache.EnableDebugLog)
-                    Debug.LogWarning($"[念力修行] ProcessAllActors 异常: {e.Message}");
+                Debug.LogError($"[念力修行] ProcessAllActors 主流程异常: {e.Message}\n{e.StackTrace}");
             }
         }
 
@@ -193,8 +192,7 @@ namespace NianLiXiuXing.code.Patches
                     }
                     catch (Exception ex)
                     {
-                        if (ConfigCache.EnableDebugLog)
-                            Debug.LogError($"[念力修行] 飞升异常: {ex.Message}");
+                        Debug.LogError($"[念力修行] 飞升异常: {ex.Message}\n{ex.StackTrace}");
                         actor.SetAscensionReady(false);
                         actor.SetAscensionStep(0);
                     }
@@ -226,7 +224,10 @@ namespace NianLiXiuXing.code.Patches
                     if (actor.data.nutrition > 0)
                         actor.setNutrition(0, true);
                 }
-                catch { }
+                catch (Exception ex)
+                {
+                    Debug.LogWarning($"[念力修行] 高境营养清零失败: {ex.Message}\n{ex.StackTrace}");
+                }
                 return;
             }
 
@@ -250,8 +251,7 @@ namespace NianLiXiuXing.code.Patches
             }
             catch (Exception e)
             {
-                if (ConfigCache.EnableDebugLog)
-                    Debug.LogWarning($"[念力修行] 饥饿管理异常: {e.Message}");
+                Debug.LogWarning($"[念力修行] 饥饿管理异常: {e.Message}\n{e.StackTrace}");
             }
         }
 

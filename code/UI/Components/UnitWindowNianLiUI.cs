@@ -36,7 +36,7 @@ namespace NianLiXiuXing.code.UI
             }
             catch (System.Exception e)
             {
-                Debug.LogError($"[念力修行] UI异常: {e.Message}");
+                Debug.LogError($"[念力修行] UI异常: {e.Message}\n{e.StackTrace}");
             }
         }
 

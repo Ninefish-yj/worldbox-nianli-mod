@@ -73,7 +73,7 @@ namespace NianLiXiuXing
                             catch (Exception ex)
                             {
                                 failCount++;
-                                Debug.LogWarning($"[念力修行] 补丁 {patchClass.Name} 应用失败（已跳过）: {ex.Message}");
+                                Debug.LogWarning($"[念力修行] 补丁 {patchClass.Name} 应用失败（已跳过）: {ex.Message}\n{ex.StackTrace}");
                             }
                             continue;
                         }
@@ -86,7 +86,7 @@ namespace NianLiXiuXing
                     catch (Exception ex)
                     {
                         failCount++;
-                        Debug.LogWarning($"[念力修行] 补丁 {patchClass.Name} 应用失败: {ex.Message}");
+                        Debug.LogWarning($"[念力修行] 补丁 {patchClass.Name} 应用失败: {ex.Message}\n{ex.StackTrace}");
                     }
                 }
 
@@ -94,7 +94,7 @@ namespace NianLiXiuXing
             }
             catch (Exception e)
             {
-                Debug.LogError($"[念力修行] Harmony 初始化异常: {e.Message}");
+                Debug.LogError($"[念力修行] Harmony 初始化异常: {e.Message}\n{e.StackTrace}");
             }
 
             WitchcraftWorldLog.Init();
@@ -128,7 +128,7 @@ namespace NianLiXiuXing
             }
             catch (Exception e)
             {
-                Debug.LogWarning($"[念力修行] 启动修复异常: {e.Message}");
+                Debug.LogWarning($"[念力修行] 启动修复异常: {e.Message}\n{e.StackTrace}");
             }
 
             // ============================================================
@@ -149,7 +149,7 @@ namespace NianLiXiuXing
             }
             catch (Exception e)
             {
-                Debug.LogWarning($"[念力修行] 配置加载失败: {e.Message}，使用默认配置");
+                Debug.LogWarning($"[念力修行] 配置加载失败: {e.Message}\n{e.StackTrace}，使用默认配置");
             }
 
             try
@@ -159,7 +159,7 @@ namespace NianLiXiuXing
             }
             catch (Exception e)
             {
-                Debug.LogWarning($"[念力修行] 事件订阅失败: {e.Message}");
+                Debug.LogWarning($"[念力修行] 事件订阅失败: {e.Message}\n{e.StackTrace}");
             }
 
             if (!_hasDelayedFixStarted)
@@ -213,7 +213,7 @@ namespace NianLiXiuXing
             }
             catch (Exception e)
             {
-                Debug.LogWarning($"[念力修行] 启动清理时出错: {e.Message}");
+                Debug.LogWarning($"[念力修行] 启动清理时出错: {e.Message}\n{e.StackTrace}");
             }
         }
 
@@ -262,18 +262,18 @@ namespace NianLiXiuXing
                 }
 
                 float shieldHP = 0f;
-                try { shieldHP = actor.GetShieldHP(); } catch { }
+                try { shieldHP = actor.GetShieldHP(); } catch (System.Exception ex) { Debug.LogWarning($"[念力修行] 读取护盾HP失败: {ex.Message}\n{ex.StackTrace}"); }
                 if (float.IsNaN(shieldHP) || float.IsInfinity(shieldHP) || shieldHP < 0)
                 {
-                    try { actor.SetShieldHP(0); } catch { }
+                    try { actor.SetShieldHP(0); } catch (System.Exception ex) { Debug.LogWarning($"[念力修行] 重置护盾HP失败: {ex.Message}\n{ex.StackTrace}"); }
                     fixedSomething = true;
                 }
 
                 float shieldMax = 0f;
-                try { shieldMax = actor.GetShieldMax(); } catch { }
+                try { shieldMax = actor.GetShieldMax(); } catch (System.Exception ex) { Debug.LogWarning($"[念力修行] 读取护盾上限失败: {ex.Message}\n{ex.StackTrace}"); }
                 if (float.IsNaN(shieldMax) || float.IsInfinity(shieldMax) || shieldMax < 0)
                 {
-                    try { actor.SetShieldMax(0); } catch { }
+                    try { actor.SetShieldMax(0); } catch (System.Exception ex) { Debug.LogWarning($"[念力修行] 重置护盾上限失败: {ex.Message}\n{ex.StackTrace}"); }
                     fixedSomething = true;
                 }
 
@@ -376,7 +376,7 @@ namespace NianLiXiuXing
             }
             catch (Exception e)
             {
-                Debug.LogWarning($"[念力修行] Update 异常: {e.Message}");
+                Debug.LogWarning($"[念力修行] Update 异常: {e.Message}\n{e.StackTrace}");
             }
         }
     }

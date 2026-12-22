@@ -306,7 +306,7 @@ namespace NianLiXiuXing.code.Core
                 catch (Exception ex)
                 {
                     errorCount++;
-                    Debug.LogError($"[念力修行] 加载配置项 \"{entry.Category}.{entry.Key}\" 异常: {ex.Message}");
+                    Debug.LogError($"[念力修行] 加载配置项 \"{entry.Category}.{entry.Key}\" 异常: {ex.Message}\n{ex.StackTrace}");
                 }
             }
 

@@ -24,8 +24,7 @@ namespace NianLiXiuXing.code.Systems
             }
             catch (System.Exception e)
             {
-                if (ConfigCache.EnableDebugLog) 
-                    Debug.LogWarning($"[念力修行] 强制杀死单位失败: {e.Message}");
+                Debug.LogWarning($"[念力修行] 强制杀死单位失败: {e.Message}\n{e.StackTrace}");
             }
         }
 

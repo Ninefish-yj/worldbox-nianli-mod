@@ -70,7 +70,7 @@ namespace NianLiXiuXing.code.UI
             }
             catch (System.Exception e)
             {
-                Debug.LogWarning($"[念力修行] EnsureIconsExist 失败: {e.Message}");
+                Debug.LogWarning($"[念力修行] EnsureIconsExist 失败: {e.Message}\n{e.StackTrace}");
             }
         }
 
@@ -221,7 +221,7 @@ namespace NianLiXiuXing.code.UI
             }
             catch (System.Exception e)
             {
-                Debug.LogWarning($"[念力修行] 初始化图标失败: {e.Message}");
+                Debug.LogWarning($"[念力修行] 初始化图标失败: {e.Message}\n{e.StackTrace}");
             }
         }
 
@@ -242,7 +242,7 @@ namespace NianLiXiuXing.code.UI
             }
             catch (System.Exception e)
             {
-                Debug.LogWarning($"[念力修行] 刷新属性值失败: {e.Message}");
+                Debug.LogWarning($"[念力修行] 刷新属性值失败: {e.Message}\n{e.StackTrace}");
             }
         }
     }

@@ -43,8 +43,9 @@ namespace NianLiXiuXing.code.Core
                 _methodCache[id] = list;
                 return list;
             }
-            catch
+            catch (System.Exception ex)
             {
+                Debug.LogError($"[念力修行] 功法数据解析失败（actor {id}），已回退空列表: {ex.Message}\n{ex.StackTrace}");
                 var fallback = new List<CultivationMethod>();
                 _methodCache[id] = fallback;
                 return fallback;

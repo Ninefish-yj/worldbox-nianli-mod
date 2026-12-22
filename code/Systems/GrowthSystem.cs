@@ -89,7 +89,7 @@ namespace NianLiXiuXing.code.Systems
                 }
                 catch (System.Exception e)
                 {
-                    Debug.LogError($"[念力修行] 修士增长异常: {e.Message}");
+                    Debug.LogError($"[念力修行] 修士增长异常: {e.Message}\n{e.StackTrace}");
                 }
             }
 

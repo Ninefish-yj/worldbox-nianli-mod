@@ -221,7 +221,7 @@ namespace NianLiXiuXing.code.Patches
             }
             catch (System.Exception e)
             {
-                Debug.LogWarning($"[飞升记录] 清除特效时出错: {e.Message}");
+                Debug.LogWarning($"[飞升记录] 清除特效时出错: {e.Message}\n{e.StackTrace}");
             }
         }
     }
