@@ -138,6 +138,25 @@ namespace NianLiXiuXing.code.Patches
             return true;
         }
 
+        /// <summary>统一 GC 调用：清理已死亡单位残留的念力保存与复活冷却记录。</summary>
+        public static void CleanupInactiveActors()
+        {
+            if (World.world?.units == null) return;
+            PruneDead(_deathNianLi);
+            PruneDead(_resurrectionCooldown);
+        }
+
+        private static void PruneDead(Dictionary<long, float> dict)
+        {
+            List<long> toRemove = new List<long>();
+            foreach (var id in dict.Keys)
+            {
+                Actor a = World.world.units.get(id);
+                if (a == null || !a.isAlive()) toRemove.Add(id);
+            }
+            foreach (var id in toRemove) dict.Remove(id);
+        }
+
         private static bool TryHeartBasedResurrection(Actor actor)
         {
             if (actor == null || !actor.isAlive()) return false;

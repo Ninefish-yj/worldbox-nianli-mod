@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.Profiling;
 using NianLiXiuXing.code.Core;
+using NianLiXiuXing.code.Patches;
 using NianLiXiuXing.code.Utils;
 
 namespace NianLiXiuXing.code.Systems
@@ -141,6 +142,9 @@ namespace NianLiXiuXing.code.Systems
             // ★★★ 新增：AI近邻缓存清理 ★★★
             // ============================================================
             NpcNianLiAI.CleanupNearbyCache();
+
+            // 死亡补丁：清理残留念力保存与复活冷却
+            AscensionDeathPatch.CleanupInactiveActors();
 
             // ============================================================
             // ★★★ 新增：StringBuilder池清理（可选，通常不需要） ★★★

@@ -87,7 +87,16 @@ namespace NianLiXiuXing.code.Systems
             {
                 Actor actor = World.world.units.get(id);
                 if (actor == null || !actor.isAlive())
+                {
                     toRemove.Add(id);
+                    continue;
+                }
+                // 保留条目内剔除已死亡的近邻单位，避免死单位被 List 强引用滞留
+                var neighbors = _nearbyCache[id];
+                if (neighbors != null)
+                {
+                    neighbors.RemoveAll(n => n == null || n.data == null || !n.isAlive());
+                }
             }
             foreach (var id in toRemove)
             {
